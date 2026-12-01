@@ -1,0 +1,26 @@
+=== Database stats (2026-12-01T16:47:32+01:00) ===
+── row counts / table sizes ──
+access_grants | 0 | 16 kB
+announcements | 0 | 16 kB
+challenges | 3 | 32 kB
+ctf_event_challenges | 0 | 8192 bytes
+ctf_events | 0 | 16 kB
+docker_sessions | 32 | 136 kB
+docker_specs | 1 | 32 kB
+exercise_enrolments | 0 | 32 kB
+lab_specs | 2 | 32 kB
+launches | 0 | 40 kB
+participants | 0 | 32 kB
+platform_settings | 2 | 24 kB
+revoked_tokens | 1 | 40 kB
+session_revocations | 107 | 88 kB
+solves | 0 | 104 kB
+submissions | 100 | 96 kB
+teams | 0 | 16 kB
+users | 1 | 80 kB
+
+── integrity: participants without an IAM user (expect 0 rows) ──
+── integrity: participant score vs sum of solves (expect 0 rows) ──
+── integrity: solves referencing missing challenges (expect 0 rows) ──
+── activity: submissions in the last 24h ──
+100 | 0

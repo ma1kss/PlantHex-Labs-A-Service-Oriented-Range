@@ -1,0 +1,10 @@
+=== RabbitMQ event bus (2026-12-01T16:47:32+01:00) ===
+QUEUE                                   READY  UNACK CONSUMERS  IN msg/s OUT msg/s
+data-logging.capture                        0      0         1      0.80      0.80
+events-service.log                          0      0         1      0.80      0.80
+learning-service.scoring                    0      0         1      0.00      0.00
+monitoring.security-alerts                  0      0         1      0.00      0.00
+portal.sessions                             0      0         1      0.00      0.00
+
+WARNING queue backlog >100: (none)
+queues without consumers  : (none)

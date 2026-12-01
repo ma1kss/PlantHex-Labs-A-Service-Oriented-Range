@@ -1,0 +1,52 @@
+=== Resource usage (2026-12-01T16:47:29+01:00) ===
+── docker stats (one-shot) ──
+NAME                CPU %     MEM USAGE / LIMIT     NET I/O
+sor_consul          0.32%     50.21MiB / 15.25GiB   851kB / 2.53MB
+sor_data            0.06%     68.64MiB / 15.25GiB   1.38MB / 1.23MB
+sor_docker_proxy    0.00%     37.04MiB / 15.25GiB   497kB / 1.48MB
+sor_egress_guard    0.00%     464KiB / 15.25GiB     0B / 0B
+sor_events          0.09%     74.86MiB / 15.25GiB   912kB / 272kB
+sor_grafana         0.04%     46.63MiB / 15.25GiB   30.2kB / 5.81kB
+sor_iam             0.07%     78.88MiB / 15.25GiB   1.86MB / 2.46MB
+sor_learning        0.08%     77.89MiB / 15.25GiB   1.82MB / 1.76MB
+sor_monitoring      0.08%     59.91MiB / 15.25GiB   192kB / 350kB
+sor_opensearch      0.44%     1.206GiB / 15.25GiB   725kB / 443kB
+sor_orchestration   0.08%     76.68MiB / 15.25GiB   90.5kB / 186kB
+sor_portainer       0.00%     15.7MiB / 15.25GiB    7.64kB / 126B
+sor_portal          0.07%     57.46MiB / 15.25GiB   8.81MB / 12.1MB
+sor_postgres        0.01%     66.11MiB / 15.25GiB   2.21MB / 2.25MB
+sor_prometheus      0.06%     45.72MiB / 15.25GiB   3.33MB / 422kB
+sor_rabbitmq        326.30%   235.3MiB / 15.25GiB   1.09MB / 2.13MB
+sor_scenario        0.07%     86.46MiB / 15.25GiB   2.93MB / 2.13MB
+
+── SOR image sizes ──
+sor/chal/e28b5e36-137f-403f-a160-f24aaad3fe2d:7edf04f0a654	125MB
+sor/consumer-portal-service:latest	303MB
+sor/data-logging-service:latest	302MB
+sor/egress-guard:latest	9.64MB
+sor/events-service:latest	302MB
+sor/iam-service:latest	302MB
+sor/learning-service:latest	302MB
+sor/monitoring-service:latest	302MB
+sor/orchestration-service:latest	302MB
+sor/scenario-service:latest	302MB
+sor/wireguard:latest	14.3MB
+
+── volume sizes ──
+VOLUME                                   SIZE
+infrastructure_opensearch_data           1.21MB
+infrastructure_grafana_data              1.04MB
+infrastructure_challenge_files           0B
+infrastructure_consul_data               276.7kB
+infrastructure_postgres_data             49.21MB
+infrastructure_portainer_data            34.55kB
+infrastructure_rabbitmq_data             1.621MB
+infrastructure_prometheus_data           391.5kB
+
+── totals ──
+containers running: 17
+host memory:
+                 total        used        free      shared  buff/cache   available
+  Mem:            15Gi       3.7Gi       4.9Gi        64Mi       7.1Gi        11Gi
+  Swap:          4.0Gi          0B       4.0Gi
+host load: 3.22 1.74 1.25 12/1547 232780

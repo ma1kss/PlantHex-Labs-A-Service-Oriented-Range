@@ -1,0 +1,12 @@
+=== Concurrency load: 200 requests, 20 parallel (2026-12-01T16:45:27+01:00) ===
+endpoint: GET /learning/leaderboard?limit=100
+────────────────────────────────────────────────────────────────
+wall time     : 879 ms
+throughput    : 227.5 req/s
+non-200s      : 0 / 200
+latency       : n=200  min=31.2ms  p50=73.3ms  p95=126.4ms  p99=164.0ms  max=224.0ms  mean=81.0ms
+────────────────────────────────────────────────────────────────
+concurrent logins (bcrypt-bound): 20 requests, 20 parallel
+wall time     : 3264 ms
+non-200s      : 0 / 20
+latency       : n=20  min=204.5ms  p50=3235.7ms  p95=3246.6ms  p99=3247.4ms  max=3247.6ms  mean=2705.6ms

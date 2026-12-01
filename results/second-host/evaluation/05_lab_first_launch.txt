@@ -1,0 +1,14 @@
+=== Lab provisioning, 1 runs (2026-12-01T16:42:33+01:00) ===
+challenge: Recon Lab (2 services, id 7ef88464)
+────────────────────────────────────────────────────────────────
+run 1: launch 6413 ms · in-lab fetch 102ms · via VPN tunnel n/a · teardown 1032 ms
+────────────────────────────────────────────────────────────────
+launch → running : n=1  6413 ms
+in-lab fetch     : n=1  102 ms
+first req via VPN: no data
+launch p50/p95   : n=1  min=6413.0ms  p50=6413.0ms  p95=6413.0ms  p99=6413.0ms  max=6413.0ms  mean=6413.0ms
+teardown p50/p95 : n=1  min=1032.0ms  p50=1032.0ms  p95=1032.0ms  p99=1032.0ms  max=1032.0ms  mean=1032.0ms
+teardown         : n=1  1032 ms
+launch failures  : 0 / 1
+leaked containers: 0  (0 = clean teardown)
+leaked lab nets  : 0  (0 = all networks/subnets returned)

@@ -1,0 +1,43 @@
+=== Lab provisioning, 30 runs (2026-12-01T16:46:17+01:00) ===
+challenge: Recon Lab (2 services, id 7ef88464)
+────────────────────────────────────────────────────────────────
+run 1: launch 684 ms · in-lab fetch 83ms · via VPN tunnel 82ms · teardown 1057 ms
+run 2: launch 713 ms · in-lab fetch 84ms · via VPN tunnel 81ms · teardown 1052 ms
+run 3: launch 647 ms · in-lab fetch 83ms · via VPN tunnel 77ms · teardown 1073 ms
+run 4: launch 678 ms · in-lab fetch 79ms · via VPN tunnel 79ms · teardown 1184 ms
+run 5: launch 707 ms · in-lab fetch 85ms · via VPN tunnel 80ms · teardown 1039 ms
+run 6: launch 702 ms · in-lab fetch 80ms · via VPN tunnel 81ms · teardown 1088 ms
+run 7: launch 739 ms · in-lab fetch 79ms · via VPN tunnel 78ms · teardown 1012 ms
+run 8: launch 658 ms · in-lab fetch 78ms · via VPN tunnel 81ms · teardown 1014 ms
+run 9: launch 704 ms · in-lab fetch 88ms · via VPN tunnel 98ms · teardown 1091 ms
+run 10: launch 717 ms · in-lab fetch 80ms · via VPN tunnel 80ms · teardown 1155 ms
+run 11: launch 669 ms · in-lab fetch 86ms · via VPN tunnel 87ms · teardown 1045 ms
+run 12: launch 669 ms · in-lab fetch 95ms · via VPN tunnel 79ms · teardown 961 ms
+run 13: launch 699 ms · in-lab fetch 105ms · via VPN tunnel 88ms · teardown 1083 ms
+run 14: launch 656 ms · in-lab fetch 81ms · via VPN tunnel 80ms · teardown 1056 ms
+run 15: launch 699 ms · in-lab fetch 79ms · via VPN tunnel 79ms · teardown 1109 ms
+run 16: launch 684 ms · in-lab fetch 78ms · via VPN tunnel 80ms · teardown 983 ms
+run 17: launch 667 ms · in-lab fetch 78ms · via VPN tunnel 75ms · teardown 1113 ms
+run 18: launch 724 ms · in-lab fetch 91ms · via VPN tunnel 94ms · teardown 979 ms
+run 19: launch 679 ms · in-lab fetch 78ms · via VPN tunnel 77ms · teardown 1129 ms
+run 20: launch 691 ms · in-lab fetch 82ms · via VPN tunnel 78ms · teardown 1056 ms
+run 21: launch 663 ms · in-lab fetch 79ms · via VPN tunnel 81ms · teardown 999 ms
+run 22: launch 620 ms · in-lab fetch 77ms · via VPN tunnel 79ms · teardown 1083 ms
+run 23: launch 706 ms · in-lab fetch 80ms · via VPN tunnel 78ms · teardown 1069 ms
+run 24: launch 731 ms · in-lab fetch 79ms · via VPN tunnel 79ms · teardown 1030 ms
+run 25: launch 671 ms · in-lab fetch 78ms · via VPN tunnel 76ms · teardown 1008 ms
+run 26: launch 703 ms · in-lab fetch 78ms · via VPN tunnel 78ms · teardown 1113 ms
+run 27: launch 646 ms · in-lab fetch 79ms · via VPN tunnel 81ms · teardown 1085 ms
+run 28: launch 685 ms · in-lab fetch 82ms · via VPN tunnel 78ms · teardown 1113 ms
+run 29: launch 676 ms · in-lab fetch 80ms · via VPN tunnel 86ms · teardown 1104 ms
+run 30: launch 633 ms · in-lab fetch 87ms · via VPN tunnel 83ms · teardown 1015 ms
+────────────────────────────────────────────────────────────────
+launch → running : n=30  mean=684 ± 29 ms  (min=620  max=739  median=684)
+in-lab fetch     : n=30  mean=82 ± 6 ms  (min=77  max=105  median=80)
+first req via VPN: n=30  mean=81 ± 5 ms  (min=75  max=98  median=80)
+launch p50/p95   : n=30  min=620.0ms  p50=684.0ms  p95=727.9ms  p99=736.7ms  max=739.0ms  mean=684.0ms
+teardown p50/p95 : n=30  min=961.0ms  p50=1063.0ms  p95=1143.3ms  p99=1175.6ms  max=1184.0ms  mean=1063.3ms
+teardown         : n=30  mean=1063 ± 53 ms  (min=961  max=1184  median=1063)
+launch failures  : 0 / 30
+leaked containers: 0  (0 = clean teardown)
+leaked lab nets  : 0  (0 = all networks/subnets returned)

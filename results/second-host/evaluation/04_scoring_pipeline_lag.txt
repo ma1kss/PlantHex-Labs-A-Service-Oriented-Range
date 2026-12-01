@@ -1,0 +1,110 @@
+=== Scoring pipeline lag, 100 runs (challenge=7ef88464-742a-4157-b734-ed32d1ba7ae9) (2026-12-01T16:45:31+01:00) ===
+────────────────────────────────────────────────────────────────
+run 1: submit HTTP round-trip 38 ms · submit→score-visible 69 ms
+run 2: submit HTTP round-trip 34 ms · submit→score-visible 67 ms
+run 3: submit HTTP round-trip 33 ms · submit→score-visible 72 ms
+run 4: submit HTTP round-trip 31 ms · submit→score-visible 64 ms
+run 5: submit HTTP round-trip 30 ms · submit→score-visible 58 ms
+run 6: submit HTTP round-trip 28 ms · submit→score-visible 57 ms
+run 7: submit HTTP round-trip 31 ms · submit→score-visible 57 ms
+run 8: submit HTTP round-trip 30 ms · submit→score-visible 58 ms
+run 9: submit HTTP round-trip 31 ms · submit→score-visible 59 ms
+run 10: submit HTTP round-trip 28 ms · submit→score-visible 55 ms
+run 11: submit HTTP round-trip 29 ms · submit→score-visible 57 ms
+run 12: submit HTTP round-trip 29 ms · submit→score-visible 56 ms
+run 13: submit HTTP round-trip 31 ms · submit→score-visible 59 ms
+run 14: submit HTTP round-trip 29 ms · submit→score-visible 56 ms
+run 15: submit HTTP round-trip 29 ms · submit→score-visible 59 ms
+run 16: submit HTTP round-trip 31 ms · submit→score-visible 62 ms
+run 17: submit HTTP round-trip 28 ms · submit→score-visible 58 ms
+run 18: submit HTTP round-trip 28 ms · submit→score-visible 59 ms
+run 19: submit HTTP round-trip 28 ms · submit→score-visible 57 ms
+run 20: submit HTTP round-trip 29 ms · submit→score-visible 58 ms
+run 21: submit HTTP round-trip 30 ms · submit→score-visible 60 ms
+run 22: submit HTTP round-trip 29 ms · submit→score-visible 59 ms
+run 23: submit HTTP round-trip 29 ms · submit→score-visible 56 ms
+run 24: submit HTTP round-trip 30 ms · submit→score-visible 57 ms
+run 25: submit HTTP round-trip 32 ms · submit→score-visible 60 ms
+run 26: submit HTTP round-trip 33 ms · submit→score-visible 66 ms
+run 27: submit HTTP round-trip 39 ms · submit→score-visible 78 ms
+run 28: submit HTTP round-trip 31 ms · submit→score-visible 63 ms
+run 29: submit HTTP round-trip 30 ms · submit→score-visible 62 ms
+run 30: submit HTTP round-trip 32 ms · submit→score-visible 64 ms
+run 31: submit HTTP round-trip 33 ms · submit→score-visible 62 ms
+run 32: submit HTTP round-trip 32 ms · submit→score-visible 62 ms
+run 33: submit HTTP round-trip 32 ms · submit→score-visible 66 ms
+run 34: submit HTTP round-trip 33 ms · submit→score-visible 65 ms
+run 35: submit HTTP round-trip 32 ms · submit→score-visible 65 ms
+run 36: submit HTTP round-trip 36 ms · submit→score-visible 67 ms
+run 37: submit HTTP round-trip 31 ms · submit→score-visible 64 ms
+run 38: submit HTTP round-trip 32 ms · submit→score-visible 64 ms
+run 39: submit HTTP round-trip 31 ms · submit→score-visible 59 ms
+run 40: submit HTTP round-trip 29 ms · submit→score-visible 58 ms
+run 41: submit HTTP round-trip 28 ms · submit→score-visible 55 ms
+run 42: submit HTTP round-trip 31 ms · submit→score-visible 62 ms
+run 43: submit HTTP round-trip 30 ms · submit→score-visible 60 ms
+run 44: submit HTTP round-trip 33 ms · submit→score-visible 64 ms
+run 45: submit HTTP round-trip 30 ms · submit→score-visible 59 ms
+run 46: submit HTTP round-trip 34 ms · submit→score-visible 62 ms
+run 47: submit HTTP round-trip 32 ms · submit→score-visible 62 ms
+run 48: submit HTTP round-trip 31 ms · submit→score-visible 60 ms
+run 49: submit HTTP round-trip 34 ms · submit→score-visible 66 ms
+run 50: submit HTTP round-trip 34 ms · submit→score-visible 66 ms
+run 51: submit HTTP round-trip 41 ms · submit→score-visible 79 ms
+run 52: submit HTTP round-trip 33 ms · submit→score-visible 66 ms
+run 53: submit HTTP round-trip 30 ms · submit→score-visible 59 ms
+run 54: submit HTTP round-trip 29 ms · submit→score-visible 56 ms
+run 55: submit HTTP round-trip 34 ms · submit→score-visible 66 ms
+run 56: submit HTTP round-trip 32 ms · submit→score-visible 62 ms
+run 57: submit HTTP round-trip 30 ms · submit→score-visible 58 ms
+run 58: submit HTTP round-trip 32 ms · submit→score-visible 63 ms
+run 59: submit HTTP round-trip 32 ms · submit→score-visible 60 ms
+run 60: submit HTTP round-trip 31 ms · submit→score-visible 60 ms
+run 61: submit HTTP round-trip 28 ms · submit→score-visible 58 ms
+run 62: submit HTTP round-trip 27 ms · submit→score-visible 56 ms
+run 63: submit HTTP round-trip 27 ms · submit→score-visible 54 ms
+run 64: submit HTTP round-trip 30 ms · submit→score-visible 58 ms
+run 65: submit HTTP round-trip 28 ms · submit→score-visible 55 ms
+run 66: submit HTTP round-trip 28 ms · submit→score-visible 56 ms
+run 67: submit HTTP round-trip 30 ms · submit→score-visible 56 ms
+run 68: submit HTTP round-trip 28 ms · submit→score-visible 54 ms
+run 69: submit HTTP round-trip 33 ms · submit→score-visible 65 ms
+run 70: submit HTTP round-trip 28 ms · submit→score-visible 55 ms
+run 71: submit HTTP round-trip 27 ms · submit→score-visible 55 ms
+run 72: submit HTTP round-trip 28 ms · submit→score-visible 56 ms
+run 73: submit HTTP round-trip 27 ms · submit→score-visible 54 ms
+run 74: submit HTTP round-trip 31 ms · submit→score-visible 61 ms
+run 75: submit HTTP round-trip 32 ms · submit→score-visible 64 ms
+run 76: submit HTTP round-trip 29 ms · submit→score-visible 57 ms
+run 77: submit HTTP round-trip 28 ms · submit→score-visible 55 ms
+run 78: submit HTTP round-trip 30 ms · submit→score-visible 59 ms
+run 79: submit HTTP round-trip 32 ms · submit→score-visible 59 ms
+run 80: submit HTTP round-trip 33 ms · submit→score-visible 60 ms
+run 81: submit HTTP round-trip 29 ms · submit→score-visible 58 ms
+run 82: submit HTTP round-trip 30 ms · submit→score-visible 58 ms
+run 83: submit HTTP round-trip 32 ms · submit→score-visible 61 ms
+run 84: submit HTTP round-trip 30 ms · submit→score-visible 58 ms
+run 85: submit HTTP round-trip 31 ms · submit→score-visible 60 ms
+run 86: submit HTTP round-trip 33 ms · submit→score-visible 64 ms
+run 87: submit HTTP round-trip 29 ms · submit→score-visible 61 ms
+run 88: submit HTTP round-trip 31 ms · submit→score-visible 59 ms
+run 89: submit HTTP round-trip 28 ms · submit→score-visible 56 ms
+run 90: submit HTTP round-trip 26 ms · submit→score-visible 53 ms
+run 91: submit HTTP round-trip 32 ms · submit→score-visible 61 ms
+run 92: submit HTTP round-trip 31 ms · submit→score-visible 63 ms
+run 93: submit HTTP round-trip 28 ms · submit→score-visible 57 ms
+run 94: submit HTTP round-trip 30 ms · submit→score-visible 60 ms
+run 95: submit HTTP round-trip 29 ms · submit→score-visible 56 ms
+run 96: submit HTTP round-trip 28 ms · submit→score-visible 56 ms
+run 97: submit HTTP round-trip 28 ms · submit→score-visible 55 ms
+run 98: submit HTTP round-trip 30 ms · submit→score-visible 55 ms
+run 99: submit HTTP round-trip 35 ms · submit→score-visible 68 ms
+run 100: submit HTTP round-trip 33 ms · submit→score-visible 65 ms
+────────────────────────────────────────────────────────────────
+submit acknowledged : n=100  min=26.0ms  p50=30.0ms  p95=34.0ms  p99=39.0ms  max=41.0ms  mean=30.7ms
+                      n=100  mean=31 ± 3 ms  (min=26  max=41  median=30)
+score visible       : n=100  min=53.0ms  p50=59.0ms  p95=67.0ms  p99=78.0ms  max=79.0ms  mean=60.3ms
+                      n=100  mean=60 ± 5 ms  (min=53  max=79  median=59)
+not scored in 10 s  : 0 / 100
+note: score-visible is polled (~50 ms sleep + one HTTP round trip per poll),
+      so it over-estimates the true pipeline lag by up to one poll interval.

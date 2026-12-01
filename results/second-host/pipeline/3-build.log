@@ -1,0 +1,811 @@
+ Image sor/data-logging-service Building 
+ Image sor/learning-service Building 
+ Image sor/egress-guard Building 
+ Image sor/iam-service Building 
+ Image sor/events-service Building 
+ Image sor/consumer-portal-service Building 
+ Image sor/monitoring-service Building 
+ Image sor/scenario-service Building 
+ Image sor/orchestration-service Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 4.72kB done
+#1 DONE 0.0s
+
+#2 [portal internal] load build definition from Dockerfile
+#2 transferring dockerfile: 907B done
+#2 DONE 0.0s
+
+#3 [iam internal] load build definition from Dockerfile
+#3 transferring dockerfile: 776B done
+#3 DONE 0.0s
+
+#4 [egress-guard internal] load build definition from Dockerfile
+#4 transferring dockerfile: 232B done
+#4 DONE 0.0s
+
+#5 [data internal] load build definition from Dockerfile
+#5 transferring dockerfile: 785B done
+#5 DONE 0.0s
+
+#6 [egress-guard internal] load metadata for docker.io/library/alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+#6 DONE 0.0s
+
+#7 [scenario internal] load build definition from Dockerfile
+#7 transferring dockerfile: 781B done
+#7 DONE 0.0s
+
+#8 [monitoring internal] load build definition from Dockerfile
+#8 transferring dockerfile: 783B done
+#8 DONE 0.0s
+
+#9 [events internal] load .dockerignore
+#9 transferring context: 2B done
+#9 DONE 0.0s
+
+#10 [learning internal] load build definition from Dockerfile
+#10 transferring dockerfile: 781B done
+#10 DONE 0.1s
+
+#11 [orchestration internal] load build definition from Dockerfile
+#11 transferring dockerfile: 786B done
+#11 DONE 0.1s
+
+#12 [egress-guard internal] load .dockerignore
+#12 transferring context: 2B done
+#12 DONE 0.0s
+
+#13 [egress-guard 1/4] FROM docker.io/library/alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+#13 DONE 0.0s
+
+#14 [events internal] load build definition from Dockerfile
+#14 transferring dockerfile: 796B done
+#14 DONE 0.1s
+
+#15 [events internal] load metadata for docker.io/library/python:3.11-slim
+#15 DONE 0.0s
+
+#16 [scenario internal] load build context
+#16 transferring context: 382.33kB done
+#16 DONE 0.0s
+
+#17 [data internal] load build context
+#17 transferring context: 157.11kB done
+#17 DONE 0.0s
+
+#18 [monitoring internal] load build context
+#18 transferring context: 130.59kB done
+#18 DONE 0.0s
+
+#19 [iam 1/8] FROM docker.io/library/python:3.11-slim
+#19 DONE 0.0s
+
+#20 [portal internal] load build context
+#20 transferring context: 789.97kB 0.0s done
+#20 DONE 0.0s
+
+#21 [events 2/8] WORKDIR /app
+#21 DONE 0.0s
+
+#22 [iam internal] load build context
+#22 transferring context: 185.48kB done
+#22 DONE 0.0s
+
+#23 [egress-guard internal] load build context
+#23 transferring context: 30B done
+#23 DONE 0.0s
+
+#24 [events internal] load build context
+#24 transferring context: 120.00kB done
+#24 DONE 0.0s
+
+#25 [learning internal] load build context
+#25 transferring context: 192.72kB done
+#25 DONE 0.0s
+
+#26 [egress-guard 3/4] COPY guard.sh /guard.sh
+#26 CACHED
+
+#27 [egress-guard 2/4] RUN apk add --no-cache iptables
+#27 CACHED
+
+#28 [orchestration internal] load build context
+#28 transferring context: 123.17kB done
+#28 DONE 0.0s
+
+#29 [egress-guard 4/4] RUN chmod +x /guard.sh
+#29 CACHED
+
+#30 [egress-guard] exporting to image
+#30 exporting layers done
+#30 writing image sha256:5b12b14efbbd40e24a37e2e609ee0f1ce3b230a6b2a3ec7d856bdf02a95a01bc done
+#30 naming to docker.io/sor/egress-guard done
+#30 DONE 0.0s
+
+#31 [egress-guard] resolving provenance for metadata file
+#31 DONE 0.0s
+
+#32 [iam 3/8] RUN apt-get update     && apt-get upgrade -y     && apt-get install -y --no-install-recommends curl     && rm -rf /var/lib/apt/lists/*
+#32 0.281 Hit:1 http://deb.debian.org/debian trixie InRelease
+#32 0.281 Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+#32 0.286 Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+#32 0.298 Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9679 kB]
+#32 1.769 Get:5 http://deb.debian.org/debian trixie-updates/main amd64 Packages [1108 B]
+#32 1.773 Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [313 kB]
+#32 2.208 Fetched 10.1 MB in 2s (5180 kB/s)
+#32 2.208 Reading package lists...
+#32 2.535 Reading package lists...
+#32 2.808 Building dependency tree...
+#32 2.889 Reading state information...
+#32 2.913 Calculating upgrade...
+#32 3.012 The following packages will be upgraded:
+#32 3.012   libzstd1 login.defs passwd
+#32 3.042 3 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+#32 3.042 Need to get 1719 kB of archives.
+#32 3.042 After this operation, 0 B of additional disk space will be used.
+#32 3.042 Get:1 http://deb.debian.org/debian-security trixie-security/main amd64 login.defs all 1:4.17.4-2+deb13u1 [186 kB]
+#32 3.074 Get:2 http://deb.debian.org/debian-security trixie-security/main amd64 passwd amd64 1:4.17.4-2+deb13u1 [1228 kB]
+#32 3.259 Get:3 http://deb.debian.org/debian-security trixie-security/main amd64 libzstd1 amd64 1.5.7+dfsg-1+deb13u1 [304 kB]
+#32 3.404 debconf: unable to initialize frontend: Dialog
+#32 3.404 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#32 3.404 debconf: falling back to frontend: Readline
+#32 3.404 debconf: unable to initialize frontend: Readline
+#32 3.404 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 3.)
+#32 3.404 debconf: falling back to frontend: Teletype
+#32 3.410 debconf: unable to initialize frontend: Teletype
+#32 3.410 debconf: (This frontend requires a controlling tty.)
+#32 3.410 debconf: falling back to frontend: Noninteractive
+#32 3.845 Fetched 1719 kB in 0s (5964 kB/s)
+#32 3.866 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5657 files and directories currently installed.)
+#32 3.871 Preparing to unpack .../login.defs_1%3a4.17.4-2+deb13u1_all.deb ...
+#32 3.881 Unpacking login.defs (1:4.17.4-2+deb13u1) over (1:4.17.4-2) ...
+#32 3.917 Setting up login.defs (1:4.17.4-2+deb13u1) ...
+#32 3.959 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5657 files and directories currently installed.)
+#32 3.962 Preparing to unpack .../passwd_1%3a4.17.4-2+deb13u1_amd64.deb ...
+#32 3.981 Unpacking passwd (1:4.17.4-2+deb13u1) over (1:4.17.4-2) ...
+#32 4.081 Setting up passwd (1:4.17.4-2+deb13u1) ...
+#32 4.138 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5657 files and directories currently installed.)
+#32 4.142 Preparing to unpack .../libzstd1_1.5.7+dfsg-1+deb13u1_amd64.deb ...
+#32 4.154 Unpacking libzstd1:amd64 (1.5.7+dfsg-1+deb13u1) over (1.5.7+dfsg-1) ...
+#32 4.195 Setting up libzstd1:amd64 (1.5.7+dfsg-1+deb13u1) ...
+#32 4.212 Processing triggers for libc-bin (2.41-12+deb13u5) ...
+#32 4.241 Reading package lists...
+#32 4.621 Building dependency tree...
+#32 4.780 Reading state information...
+#32 4.989 The following additional packages will be installed:
+#32 4.989   libbrotli1 libcom-err2 libcurl4t64 libgnutls30t64 libgssapi-krb5-2 libidn2-0
+#32 4.989   libk5crypto3 libkeyutils1 libkrb5-3 libkrb5support0 libldap2 libnghttp2-14
+#32 4.989   libnghttp3-9 libp11-kit0 libpsl5t64 librtmp1 libsasl2-2 libsasl2-modules-db
+#32 4.990   libssh2-1t64 libtasn1-6 libunistring5
+#32 4.992 Suggested packages:
+#32 4.992   gnutls-bin krb5-doc krb5-user
+#32 4.992 Recommended packages:
+#32 4.992   bash-completion krb5-locales libldap-common publicsuffix libsasl2-modules
+#32 5.071 The following NEW packages will be installed:
+#32 5.071   curl libbrotli1 libcom-err2 libcurl4t64 libgnutls30t64 libgssapi-krb5-2
+#32 5.071   libidn2-0 libk5crypto3 libkeyutils1 libkrb5-3 libkrb5support0 libldap2
+#32 5.071   libnghttp2-14 libnghttp3-9 libp11-kit0 libpsl5t64 librtmp1 libsasl2-2
+#32 5.072   libsasl2-modules-db libssh2-1t64 libtasn1-6 libunistring5
+#32 5.104 0 upgraded, 22 newly installed, 0 to remove and 0 not upgraded.
+#32 5.104 Need to get 4889 kB of archives.
+#32 5.104 After this operation, 14.7 MB of additional disk space will be used.
+#32 5.104 Get:1 http://deb.debian.org/debian trixie/main amd64 libbrotli1 amd64 1.1.0-2+deb13u1 [304 kB]
+#32 5.162 Get:2 http://deb.debian.org/debian-security trixie-security/main amd64 libkrb5support0 amd64 1.21.3-5+deb13u2 [34.0 kB]
+#32 5.168 Get:3 http://deb.debian.org/debian trixie/main amd64 libcom-err2 amd64 1.47.2-3+b12 [25.0 kB]
+#32 5.172 Get:4 http://deb.debian.org/debian-security trixie-security/main amd64 libk5crypto3 amd64 1.21.3-5+deb13u2 [82.0 kB]
+#32 5.187 Get:5 http://deb.debian.org/debian trixie/main amd64 libkeyutils1 amd64 1.6.3-6 [9456 B]
+#32 5.200 Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 libkrb5-3 amd64 1.21.3-5+deb13u2 [328 kB]
+#32 5.263 Get:7 http://deb.debian.org/debian-security trixie-security/main amd64 libgssapi-krb5-2 amd64 1.21.3-5+deb13u2 [139 kB]
+#32 5.285 Get:8 http://deb.debian.org/debian trixie/main amd64 libunistring5 amd64 1.3-2 [477 kB]
+#32 5.368 Get:9 http://deb.debian.org/debian trixie/main amd64 libidn2-0 amd64 2.3.8-2 [109 kB]
+#32 5.384 Get:10 http://deb.debian.org/debian trixie/main amd64 libsasl2-modules-db amd64 2.1.28+dfsg1-9 [19.8 kB]
+#32 5.388 Get:11 http://deb.debian.org/debian trixie/main amd64 libsasl2-2 amd64 2.1.28+dfsg1-9 [57.5 kB]
+#32 5.397 Get:12 http://deb.debian.org/debian trixie/main amd64 libldap2 amd64 2.6.10+dfsg-1 [194 kB]
+#32 5.427 Get:13 http://deb.debian.org/debian trixie/main amd64 libnghttp2-14 amd64 1.64.0-1.1+deb13u2 [75.4 kB]
+#32 5.439 Get:14 http://deb.debian.org/debian trixie/main amd64 libnghttp3-9 amd64 1.8.0-1 [67.7 kB]
+#32 5.450 Get:15 http://deb.debian.org/debian trixie/main amd64 libpsl5t64 amd64 0.21.2-1.1+b1 [57.2 kB]
+#32 5.459 Get:16 http://deb.debian.org/debian trixie/main amd64 libp11-kit0 amd64 0.25.5-3 [425 kB]
+#32 5.533 Get:17 http://deb.debian.org/debian trixie/main amd64 libtasn1-6 amd64 4.20.0-2+deb13u1 [50.1 kB]
+#32 5.541 Get:18 http://deb.debian.org/debian trixie/main amd64 libgnutls30t64 amd64 3.8.9-3+deb13u4 [1469 kB]
+#32 5.858 Get:19 http://deb.debian.org/debian trixie/main amd64 librtmp1 amd64 2.4+20151223.gitfa8646d.1-2+b5 [58.8 kB]
+#32 5.868 Get:20 http://deb.debian.org/debian trixie/main amd64 libssh2-1t64 amd64 1.11.1-1+deb13u2 [245 kB]
+#32 5.906 Get:21 http://deb.debian.org/debian trixie/main amd64 libcurl4t64 amd64 8.14.1-2+deb13u7 [392 kB]
+#32 6.013 Get:22 http://deb.debian.org/debian trixie/main amd64 curl amd64 8.14.1-2+deb13u7 [270 kB]
+#32 6.153 debconf: unable to initialize frontend: Dialog
+#32 6.153 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#32 6.153 debconf: falling back to frontend: Readline
+#32 6.153 debconf: unable to initialize frontend: Readline
+#32 6.153 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 22.)
+#32 6.153 debconf: falling back to frontend: Teletype
+#32 6.158 debconf: unable to initialize frontend: Teletype
+#32 6.158 debconf: (This frontend requires a controlling tty.)
+#32 6.158 debconf: falling back to frontend: Noninteractive
+#32 6.650 Fetched 4889 kB in 1s (5033 kB/s)
+#32 6.669 Selecting previously unselected package libbrotli1:amd64.
+#32 6.669 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5657 files and directories currently installed.)
+#32 6.672 Preparing to unpack .../00-libbrotli1_1.1.0-2+deb13u1_amd64.deb ...
+#32 6.677 Unpacking libbrotli1:amd64 (1.1.0-2+deb13u1) ...
+#32 6.712 Selecting previously unselected package libkrb5support0:amd64.
+#32 6.712 Preparing to unpack .../01-libkrb5support0_1.21.3-5+deb13u2_amd64.deb ...
+#32 6.715 Unpacking libkrb5support0:amd64 (1.21.3-5+deb13u2) ...
+#32 6.744 Selecting previously unselected package libcom-err2:amd64.
+#32 6.744 Preparing to unpack .../02-libcom-err2_1.47.2-3+b12_amd64.deb ...
+#32 6.747 Unpacking libcom-err2:amd64 (1.47.2-3+b12) ...
+#32 6.774 Selecting previously unselected package libk5crypto3:amd64.
+#32 6.775 Preparing to unpack .../03-libk5crypto3_1.21.3-5+deb13u2_amd64.deb ...
+#32 6.778 Unpacking libk5crypto3:amd64 (1.21.3-5+deb13u2) ...
+#32 6.810 Selecting previously unselected package libkeyutils1:amd64.
+#32 6.811 Preparing to unpack .../04-libkeyutils1_1.6.3-6_amd64.deb ...
+#32 6.813 Unpacking libkeyutils1:amd64 (1.6.3-6) ...
+#32 6.840 Selecting previously unselected package libkrb5-3:amd64.
+#32 6.841 Preparing to unpack .../05-libkrb5-3_1.21.3-5+deb13u2_amd64.deb ...
+#32 6.844 Unpacking libkrb5-3:amd64 (1.21.3-5+deb13u2) ...
+#32 6.885 Selecting previously unselected package libgssapi-krb5-2:amd64.
+#32 6.886 Preparing to unpack .../06-libgssapi-krb5-2_1.21.3-5+deb13u2_amd64.deb ...
+#32 6.889 Unpacking libgssapi-krb5-2:amd64 (1.21.3-5+deb13u2) ...
+#32 6.919 Selecting previously unselected package libunistring5:amd64.
+#32 6.920 Preparing to unpack .../07-libunistring5_1.3-2_amd64.deb ...
+#32 6.923 Unpacking libunistring5:amd64 (1.3-2) ...
+#32 6.967 Selecting previously unselected package libidn2-0:amd64.
+#32 6.967 Preparing to unpack .../08-libidn2-0_2.3.8-2_amd64.deb ...
+#32 6.969 Unpacking libidn2-0:amd64 (2.3.8-2) ...
+#32 6.992 Selecting previously unselected package libsasl2-modules-db:amd64.
+#32 6.992 Preparing to unpack .../09-libsasl2-modules-db_2.1.28+dfsg1-9_amd64.deb ...
+#32 6.995 Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg1-9) ...
+#32 7.017 Selecting previously unselected package libsasl2-2:amd64.
+#32 7.018 Preparing to unpack .../10-libsasl2-2_2.1.28+dfsg1-9_amd64.deb ...
+#32 7.020 Unpacking libsasl2-2:amd64 (2.1.28+dfsg1-9) ...
+#32 7.044 Selecting previously unselected package libldap2:amd64.
+#32 7.045 Preparing to unpack .../11-libldap2_2.6.10+dfsg-1_amd64.deb ...
+#32 7.048 Unpacking libldap2:amd64 (2.6.10+dfsg-1) ...
+#32 7.077 Selecting previously unselected package libnghttp2-14:amd64.
+#32 7.078 Preparing to unpack .../12-libnghttp2-14_1.64.0-1.1+deb13u2_amd64.deb ...
+#32 7.080 Unpacking libnghttp2-14:amd64 (1.64.0-1.1+deb13u2) ...
+#32 7.106 Selecting previously unselected package libnghttp3-9:amd64.
+#32 7.107 Preparing to unpack .../13-libnghttp3-9_1.8.0-1_amd64.deb ...
+#32 7.110 Unpacking libnghttp3-9:amd64 (1.8.0-1) ...
+#32 7.135 Selecting previously unselected package libpsl5t64:amd64.
+#32 7.136 Preparing to unpack .../14-libpsl5t64_0.21.2-1.1+b1_amd64.deb ...
+#32 7.138 Unpacking libpsl5t64:amd64 (0.21.2-1.1+b1) ...
+#32 7.164 Selecting previously unselected package libp11-kit0:amd64.
+#32 7.164 Preparing to unpack .../15-libp11-kit0_0.25.5-3_amd64.deb ...
+#32 7.167 Unpacking libp11-kit0:amd64 (0.25.5-3) ...
+#32 7.199 Selecting previously unselected package libtasn1-6:amd64.
+#32 7.199 Preparing to unpack .../16-libtasn1-6_4.20.0-2+deb13u1_amd64.deb ...
+#32 7.202 Unpacking libtasn1-6:amd64 (4.20.0-2+deb13u1) ...
+#32 7.228 Selecting previously unselected package libgnutls30t64:amd64.
+#32 7.229 Preparing to unpack .../17-libgnutls30t64_3.8.9-3+deb13u4_amd64.deb ...
+#32 7.233 Unpacking libgnutls30t64:amd64 (3.8.9-3+deb13u4) ...
+#32 7.283 Selecting previously unselected package librtmp1:amd64.
+#32 7.283 Preparing to unpack .../18-librtmp1_2.4+20151223.gitfa8646d.1-2+b5_amd64.deb ...
+#32 7.286 Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b5) ...
+#32 7.311 Selecting previously unselected package libssh2-1t64:amd64.
+#32 7.311 Preparing to unpack .../19-libssh2-1t64_1.11.1-1+deb13u2_amd64.deb ...
+#32 7.314 Unpacking libssh2-1t64:amd64 (1.11.1-1+deb13u2) ...
+#32 7.339 Selecting previously unselected package libcurl4t64:amd64.
+#32 7.340 Preparing to unpack .../20-libcurl4t64_8.14.1-2+deb13u7_amd64.deb ...
+#32 7.343 Unpacking libcurl4t64:amd64 (8.14.1-2+deb13u7) ...
+#32 7.371 Selecting previously unselected package curl.
+#32 7.372 Preparing to unpack .../21-curl_8.14.1-2+deb13u7_amd64.deb ...
+#32 7.375 Unpacking curl (8.14.1-2+deb13u7) ...
+#32 7.402 Setting up libkeyutils1:amd64 (1.6.3-6) ...
+#32 7.409 Setting up libbrotli1:amd64 (1.1.0-2+deb13u1) ...
+#32 7.417 Setting up libnghttp2-14:amd64 (1.64.0-1.1+deb13u2) ...
+#32 7.424 Setting up libcom-err2:amd64 (1.47.2-3+b12) ...
+#32 7.432 Setting up libkrb5support0:amd64 (1.21.3-5+deb13u2) ...
+#32 7.440 Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg1-9) ...
+#32 7.448 Setting up libp11-kit0:amd64 (0.25.5-3) ...
+#32 7.456 Setting up libunistring5:amd64 (1.3-2) ...
+#32 7.465 Setting up libk5crypto3:amd64 (1.21.3-5+deb13u2) ...
+#32 7.474 Setting up libsasl2-2:amd64 (2.1.28+dfsg1-9) ...
+#32 7.482 Setting up libnghttp3-9:amd64 (1.8.0-1) ...
+#32 7.491 Setting up libtasn1-6:amd64 (4.20.0-2+deb13u1) ...
+#32 7.499 Setting up libkrb5-3:amd64 (1.21.3-5+deb13u2) ...
+#32 7.507 Setting up libssh2-1t64:amd64 (1.11.1-1+deb13u2) ...
+#32 7.515 Setting up libldap2:amd64 (2.6.10+dfsg-1) ...
+#32 7.524 Setting up libidn2-0:amd64 (2.3.8-2) ...
+#32 7.533 Setting up libgssapi-krb5-2:amd64 (1.21.3-5+deb13u2) ...
+#32 7.543 Setting up libgnutls30t64:amd64 (3.8.9-3+deb13u4) ...
+#32 7.551 Setting up libpsl5t64:amd64 (0.21.2-1.1+b1) ...
+#32 7.558 Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b5) ...
+#32 7.567 Setting up libcurl4t64:amd64 (8.14.1-2+deb13u7) ...
+#32 7.575 Setting up curl (8.14.1-2+deb13u7) ...
+#32 7.583 Processing triggers for libc-bin (2.41-12+deb13u5) ...
+#32 DONE 7.6s
+
+#33 [orchestration 4/8] COPY pyproject.toml ./
+#33 DONE 0.0s
+
+#34 [data 5/8] COPY cyber_range_core ./cyber_range_core
+#34 DONE 0.1s
+
+#35 [learning 6/8] RUN pip install --no-cache-dir --upgrade "wheel>=0.46.2" setuptools     && pip install --no-cache-dir -e .
+#35 0.876 Requirement already satisfied: wheel>=0.46.2 in /usr/local/lib/python3.11/site-packages (0.46.3)
+#35 0.919 Collecting wheel>=0.46.2
+#35 0.944   Downloading wheel-0.48.0-py3-none-any.whl.metadata (2.3 kB)
+#35 0.946 Requirement already satisfied: setuptools in /usr/local/lib/python3.11/site-packages (79.0.1)
+#35 1.047 Collecting setuptools
+#35 1.052   Downloading setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+#35 1.054 Requirement already satisfied: packaging>=24.0 in /usr/local/lib/python3.11/site-packages (from wheel>=0.46.2) (26.4)
+#35 1.074 Downloading wheel-0.48.0-py3-none-any.whl (33 kB)
+#35 1.083 Downloading setuptools-84.2.1-py3-none-any.whl (876 kB)
+#35 1.215    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 876.3/876.3 kB 6.6 MB/s eta 0:00:00
+#35 1.261 Installing collected packages: wheel, setuptools
+#35 1.261   Attempting uninstall: wheel
+#35 1.262     Found existing installation: wheel 0.46.3
+#35 1.263     Uninstalling wheel-0.46.3:
+#35 1.277       Successfully uninstalled wheel-0.46.3
+#35 1.292   Attempting uninstall: setuptools
+#35 1.294     Found existing installation: setuptools 79.0.1
+#35 1.308     Uninstalling setuptools-79.0.1:
+#35 1.362       Successfully uninstalled setuptools-79.0.1
+#35 1.590 Successfully installed setuptools-84.2.1 wheel-0.48.0
+#35 1.591 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#35 1.640 
+#35 1.640 [notice] A new release of pip is available: 24.0 -> 26.3
+#35 1.640 [notice] To update, run: pip install --upgrade pip
+#35 2.291 Obtaining file:///app
+#35 2.293   Installing build dependencies: started
+#35 3.714   Installing build dependencies: finished with status 'done'
+#35 3.715   Checking if build backend supports build_editable: started
+#35 3.958   Checking if build backend supports build_editable: finished with status 'done'
+#35 3.958   Getting requirements to build editable: started
+#35 4.215   Getting requirements to build editable: finished with status 'done'
+#35 4.216   Preparing editable metadata (pyproject.toml): started
+#35 4.482   Preparing editable metadata (pyproject.toml): finished with status 'done'
+#35 4.577 Collecting fastapi>=0.115.0 (from cyber_range_core==0.1.0)
+#35 4.602   Downloading fastapi-0.165.0-py3-none-any.whl.metadata (27 kB)
+#35 4.632 Collecting uvicorn>=0.30.0 (from uvicorn[standard]>=0.30.0->cyber_range_core==0.1.0)
+#35 4.638   Downloading uvicorn-0.55.0-py3-none-any.whl.metadata (6.8 kB)
+#35 4.740 Collecting pydantic>=2.7.0 (from cyber_range_core==0.1.0)
+#35 4.746   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#35 4.768      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.0/144.0 kB 6.7 MB/s eta 0:00:00
+#35 4.786 Collecting pydantic-settings>=2.3.0 (from cyber_range_core==0.1.0)
+#35 4.791   Downloading pydantic_settings-2.16.3-py3-none-any.whl.metadata (4.0 kB)
+#35 4.808 Collecting httpx>=0.27.0 (from cyber_range_core==0.1.0)
+#35 4.813   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+#35 4.851 Collecting aio-pika>=9.4.0 (from cyber_range_core==0.1.0)
+#35 4.857   Downloading aio_pika-10.2.3-py3-none-any.whl.metadata (16 kB)
+#35 4.869 Collecting python-jose>=3.3.0 (from python-jose[cryptography]>=3.3.0->cyber_range_core==0.1.0)
+#35 4.875   Downloading python_jose-3.5.0-py2.py3-none-any.whl.metadata (5.5 kB)
+#35 4.888 Collecting structlog>=24.1.0 (from cyber_range_core==0.1.0)
+#35 4.894   Downloading structlog-26.1.0-py3-none-any.whl.metadata (9.7 kB)
+#35 4.908 Collecting python-dotenv>=1.0.0 (from cyber_range_core==0.1.0)
+#35 4.912   Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+#35 4.932 Collecting prometheus-fastapi-instrumentator>=7.0.0 (from cyber_range_core==0.1.0)
+#35 4.936   Downloading prometheus_fastapi_instrumentator-8.1.0-py3-none-any.whl.metadata (13 kB)
+#35 5.065 Collecting websockets>=12.0 (from cyber_range_core==0.1.0)
+#35 5.070   Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+#35 5.084 Collecting opensearch-py>=2.4.0 (from cyber_range_core==0.1.0)
+#35 5.091   Downloading opensearch_py-3.2.0-py3-none-any.whl.metadata (7.2 kB)
+#35 5.560 Collecting aiohttp>=3.9.0 (from cyber_range_core==0.1.0)
+#35 5.566   Downloading aiohttp-3.14.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+#35 5.899 Collecting sqlalchemy>=2.0.30 (from sqlalchemy[asyncio]>=2.0.30->cyber_range_core==0.1.0)
+#35 5.905   Downloading sqlalchemy-2.1.9-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (9.7 kB)
+#35 5.945 Collecting asyncpg>=0.29.0 (from cyber_range_core==0.1.0)
+#35 5.951   Downloading asyncpg-0.32.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (4.4 kB)
+#35 5.962 Collecting passlib>=1.7.4 (from passlib[bcrypt]>=1.7.4->cyber_range_core==0.1.0)
+#35 5.969   Downloading passlib-1.9.5-py3-none-any.whl.metadata (3.7 kB)
+#35 6.001 Collecting bcrypt<4 (from cyber_range_core==0.1.0)
+#35 6.008   Downloading bcrypt-3.2.2-cp36-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_24_x86_64.whl.metadata (8.3 kB)
+#35 6.020 Collecting python-multipart>=0.0.9 (from cyber_range_core==0.1.0)
+#35 6.024   Downloading python_multipart-0.0.34-py3-none-any.whl.metadata (6.3 kB)
+#35 6.035 Collecting aiofiles>=23.2.0 (from cyber_range_core==0.1.0)
+#35 6.040   Downloading aiofiles-25.1.0-py3-none-any.whl.metadata (6.3 kB)
+#35 6.060 Collecting docker>=7.1.0 (from cyber_range_core==0.1.0)
+#35 6.064   Downloading docker-7.2.0-py3-none-any.whl.metadata (3.8 kB)
+#35 6.097 Collecting pyyaml>=6.0 (from cyber_range_core==0.1.0)
+#35 6.101   Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+#35 6.321 Collecting cryptography>=42.0 (from cyber_range_core==0.1.0)
+#35 6.326   Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.4 kB)
+#35 6.353 Collecting aiormq<8,>=7.2.4 (from aio-pika>=9.4.0->cyber_range_core==0.1.0)
+#35 6.359   Downloading aiormq-7.2.6-py3-none-any.whl.metadata (27 kB)
+#35 6.652 Collecting yarl (from aio-pika>=9.4.0->cyber_range_core==0.1.0)
+#35 6.657   Downloading yarl-1.25.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+#35 6.674      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 111.6/111.6 kB 7.0 MB/s eta 0:00:00
+#35 6.699 Collecting aiohappyeyeballs>=2.5.0 (from aiohttp>=3.9.0->cyber_range_core==0.1.0)
+#35 6.704   Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+#35 6.713 Collecting aiosignal>=1.4.0 (from aiohttp>=3.9.0->cyber_range_core==0.1.0)
+#35 6.717   Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+#35 6.730 Collecting attrs>=17.3.0 (from aiohttp>=3.9.0->cyber_range_core==0.1.0)
+#35 6.735   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+#35 6.789 Collecting frozenlist>=1.1.1 (from aiohttp>=3.9.0->cyber_range_core==0.1.0)
+#35 6.794   Downloading frozenlist-1.8.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+#35 7.040 Collecting multidict<8.0,>=4.5 (from aiohttp>=3.9.0->cyber_range_core==0.1.0)
+#35 7.046   Downloading multidict-7.2.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+#35 7.106 Collecting propcache>=0.2.0 (from aiohttp>=3.9.0->cyber_range_core==0.1.0)
+#35 7.111   Downloading propcache-0.5.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+#35 7.132 Collecting typing_extensions>=4.4 (from aiohttp>=3.9.0->cyber_range_core==0.1.0)
+#35 7.137   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#35 7.315 Collecting cffi>=1.1 (from bcrypt<4->cyber_range_core==0.1.0)
+#35 7.320   Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+#35 7.349 Collecting requests>=2.26.0 (from docker>=7.1.0->cyber_range_core==0.1.0)
+#35 7.354   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+#35 7.379 Collecting urllib3>=1.26.0 (from docker>=7.1.0->cyber_range_core==0.1.0)
+#35 7.384   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+#35 7.424 Collecting starlette>=1.6.0 (from fastapi>=0.115.0->cyber_range_core==0.1.0)
+#35 7.430   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#35 7.447 Collecting anyio>=4.1.0 (from fastapi>=0.115.0->cyber_range_core==0.1.0)
+#35 7.452   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#35 7.469 Collecting typing-inspection>=0.4.2 (from fastapi>=0.115.0->cyber_range_core==0.1.0)
+#35 7.474   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#35 7.483 Collecting annotated-doc>=0.0.2 (from fastapi>=0.115.0->cyber_range_core==0.1.0)
+#35 7.488   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#35 7.507 Collecting opentelemetry-api>=1.44.0 (from fastapi>=0.115.0->cyber_range_core==0.1.0)
+#35 7.512   Downloading opentelemetry_api-1.45.3-py3-none-any.whl.metadata (1.4 kB)
+#35 7.531 Collecting certifi (from httpx>=0.27.0->cyber_range_core==0.1.0)
+#35 7.535   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#35 7.551 Collecting httpcore==1.* (from httpx>=0.27.0->cyber_range_core==0.1.0)
+#35 7.556   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#35 7.570 Collecting idna (from httpx>=0.27.0->cyber_range_core==0.1.0)
+#35 7.574   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#35 7.589 Collecting h11>=0.16 (from httpcore==1.*->httpx>=0.27.0->cyber_range_core==0.1.0)
+#35 7.594   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#35 7.622 Collecting python-dateutil (from opensearch-py>=2.4.0->cyber_range_core==0.1.0)
+#35 7.626   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+#35 7.638 Collecting Events (from opensearch-py>=2.4.0->cyber_range_core==0.1.0)
+#35 7.644   Downloading Events-0.5-py3-none-any.whl.metadata (3.9 kB)
+#35 7.653 Collecting opensearch-protobufs==1.2.0 (from opensearch-py>=2.4.0->cyber_range_core==0.1.0)
+#35 7.659   Downloading opensearch_protobufs-1.2.0-py3-none-any.whl.metadata (677 bytes)
+#35 7.801 Collecting protobuf>=3.25.8 (from opensearch-protobufs==1.2.0->opensearch-py>=2.4.0->cyber_range_core==0.1.0)
+#35 7.805   Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl.metadata (595 bytes)
+#35 8.415 Collecting grpcio>=1.70.0 (from opensearch-protobufs==1.2.0->opensearch-py>=2.4.0->cyber_range_core==0.1.0)
+#35 8.421   Downloading grpcio-1.86.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.8 kB)
+#35 8.442 Collecting prometheus-client<1.0.0,>=0.8.0 (from prometheus-fastapi-instrumentator>=7.0.0->cyber_range_core==0.1.0)
+#35 8.446   Downloading prometheus_client-0.26.0-py3-none-any.whl.metadata (2.1 kB)
+#35 8.462 Collecting annotated-types>=0.6.0 (from pydantic>=2.7.0->cyber_range_core==0.1.0)
+#35 8.467   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#35 9.213 Collecting pydantic-core==2.50.5 (from pydantic>=2.7.0->cyber_range_core==0.1.0)
+#35 9.219   Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+#35 9.248 Collecting ecdsa!=0.15 (from python-jose>=3.3.0->python-jose[cryptography]>=3.3.0->cyber_range_core==0.1.0)
+#35 9.254   Downloading ecdsa-0.19.2-py2.py3-none-any.whl.metadata (29 kB)
+#35 9.273 Collecting rsa!=4.1.1,!=4.4,<5.0,>=4.0 (from python-jose>=3.3.0->python-jose[cryptography]>=3.3.0->cyber_range_core==0.1.0)
+#35 9.278   Downloading rsa-4.9.1-py3-none-any.whl.metadata (5.6 kB)
+#35 9.300 Collecting pyasn1>=0.5.0 (from python-jose>=3.3.0->python-jose[cryptography]>=3.3.0->cyber_range_core==0.1.0)
+#35 9.305   Downloading pyasn1-0.6.5-py3-none-any.whl.metadata (8.4 kB)
+#35 9.523 Collecting greenlet>=1 (from sqlalchemy[asyncio]>=2.0.30->cyber_range_core==0.1.0)
+#35 9.528   Downloading greenlet-3.5.6-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+#35 9.558 Collecting click>=7.0 (from uvicorn>=0.30.0->uvicorn[standard]>=0.30.0->cyber_range_core==0.1.0)
+#35 9.564   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#35 9.619 Collecting httptools>=0.8.0 (from uvicorn[standard]>=0.30.0->cyber_range_core==0.1.0)
+#35 9.625   Downloading httptools-0.9.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
+#35 9.684 Collecting uvloop>=0.15.1 (from uvicorn[standard]>=0.30.0->cyber_range_core==0.1.0)
+#35 9.690   Downloading uvloop-0.23.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.1 kB)
+#35 9.789 Collecting watchfiles>=0.20 (from uvicorn[standard]>=0.30.0->cyber_range_core==0.1.0)
+#35 9.795   Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+#35 9.826 Collecting pamqp<7,>=6 (from aiormq<8,>=7.2.4->aio-pika>=9.4.0->cyber_range_core==0.1.0)
+#35 9.831   Downloading pamqp-6.0.0-py3-none-any.whl.metadata (3.0 kB)
+#35 9.875 Collecting pycparser (from cffi>=1.1->bcrypt<4->cyber_range_core==0.1.0)
+#35 9.881   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+#35 9.903 Collecting six>=1.9.0 (from ecdsa!=0.15->python-jose>=3.3.0->python-jose[cryptography]>=3.3.0->cyber_range_core==0.1.0)
+#35 9.912   Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+#35 10.14 Collecting charset_normalizer<4,>=2 (from requests>=2.26.0->docker>=7.1.0->cyber_range_core==0.1.0)
+#35 10.15   Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+#35 10.16      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.3/43.3 kB 6.9 MB/s eta 0:00:00
+#35 10.24 Collecting tzdata (from python-dateutil->opensearch-py>=2.4.0->cyber_range_core==0.1.0)
+#35 10.25   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+#35 10.29 Downloading aio_pika-10.2.3-py3-none-any.whl (61 kB)
+#35 10.30    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 61.7/61.7 kB 7.3 MB/s eta 0:00:00
+#35 10.31 Downloading aiofiles-25.1.0-py3-none-any.whl (14 kB)
+#35 10.32 Downloading aiohttp-3.14.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+#35 10.68    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 5.4 MB/s eta 0:00:00
+#35 10.69 Downloading asyncpg-0.32.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (3.3 MB)
+#35 11.22    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 6.1 MB/s eta 0:00:00
+#35 11.23 Downloading bcrypt-3.2.2-cp36-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_24_x86_64.whl (62 kB)
+#35 11.24    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.3/62.3 kB 6.9 MB/s eta 0:00:00
+#35 11.24 Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl (4.8 MB)
+#35 11.99    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 6.4 MB/s eta 0:00:00
+#35 12.00 Downloading docker-7.2.0-py3-none-any.whl (148 kB)
+#35 12.02    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 148.8/148.8 kB 6.7 MB/s eta 0:00:00
+#35 12.03 Downloading fastapi-0.165.0-py3-none-any.whl (159 kB)
+#35 12.05    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 159.5/159.5 kB 6.9 MB/s eta 0:00:00
+#35 12.06 Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+#35 12.07    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.5/73.5 kB 6.9 MB/s eta 0:00:00
+#35 12.07 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#35 12.09    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.8/78.8 kB 7.3 MB/s eta 0:00:00
+#35 12.09 Downloading opensearch_py-3.2.0-py3-none-any.whl (387 kB)
+#35 12.15    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 387.3/387.3 kB 6.7 MB/s eta 0:00:00
+#35 12.16 Downloading opensearch_protobufs-1.2.0-py3-none-any.whl (54 kB)
+#35 12.16    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 54.8/54.8 kB 7.7 MB/s eta 0:00:00
+#35 12.17 Downloading passlib-1.9.5-py3-none-any.whl (307 kB)
+#35 12.22    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 307.3/307.3 kB 6.7 MB/s eta 0:00:00
+#35 12.22 Downloading prometheus_fastapi_instrumentator-8.1.0-py3-none-any.whl (19 kB)
+#35 12.23 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#35 12.30    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.9/494.9 kB 6.7 MB/s eta 0:00:00
+#35 12.31 Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#35 12.66    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 6.5 MB/s eta 0:00:00
+#35 12.66 Downloading pydantic_settings-2.16.3-py3-none-any.whl (82 kB)
+#35 12.67    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 82.7/82.7 kB 7.2 MB/s eta 0:00:00
+#35 12.68 Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+#35 12.69 Downloading python_jose-3.5.0-py2.py3-none-any.whl (34 kB)
+#35 12.69 Downloading python_multipart-0.0.34-py3-none-any.whl (32 kB)
+#35 12.70 Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+#35 12.83    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 6.7 MB/s eta 0:00:00
+#35 12.83 Downloading sqlalchemy-2.1.9-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.7 MB)
+#35 13.56    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 6.4 MB/s eta 0:00:00
+#35 13.57 Downloading structlog-26.1.0-py3-none-any.whl (73 kB)
+#35 13.58    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.8/73.8 kB 5.9 MB/s eta 0:00:00
+#35 13.59 Downloading uvicorn-0.55.0-py3-none-any.whl (87 kB)
+#35 13.60    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 87.5/87.5 kB 6.9 MB/s eta 0:00:00
+#35 13.61 Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+#35 13.64    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 226.0/226.0 kB 6.8 MB/s eta 0:00:00
+#35 13.65 Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+#35 13.66 Downloading aiormq-7.2.6-py3-none-any.whl (40 kB)
+#35 13.66    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.7/40.7 kB 8.4 MB/s eta 0:00:00
+#35 13.67 Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+#35 13.67 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#35 13.68 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#35 13.68 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#35 13.71    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 7.1 MB/s eta 0:00:00
+#35 13.71 Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+#35 13.72    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 67.5/67.5 kB 7.5 MB/s eta 0:00:00
+#35 13.73 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#35 13.74    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 6.9 MB/s eta 0:00:00
+#35 13.75 Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (217 kB)
+#35 13.78    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 217.8/217.8 kB 6.8 MB/s eta 0:00:00
+#35 13.79 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#35 13.81    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 7.0 MB/s eta 0:00:00
+#35 13.81 Downloading ecdsa-0.19.2-py2.py3-none-any.whl (150 kB)
+#35 13.84    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 150.8/150.8 kB 6.9 MB/s eta 0:00:00
+#35 13.84 Downloading frozenlist-1.8.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (231 kB)
+#35 13.88    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 231.1/231.1 kB 6.8 MB/s eta 0:00:00
+#35 13.88 Downloading greenlet-3.5.6-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (624 kB)
+#35 13.98    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 624.4/624.4 kB 6.6 MB/s eta 0:00:00
+#35 13.98 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#35 13.99 Downloading httptools-0.9.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (499 kB)
+#35 14.07    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 499.1/499.1 kB 6.7 MB/s eta 0:00:00
+#35 14.07 Downloading idna-3.20-py3-none-any.whl (69 kB)
+#35 14.09    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 7.6 MB/s eta 0:00:00
+#35 14.09 Downloading multidict-7.2.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (510 kB)
+#35 14.17    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 510.1/510.1 kB 6.7 MB/s eta 0:00:00
+#35 14.17 Downloading opentelemetry_api-1.45.3-py3-none-any.whl (60 kB)
+#35 14.18    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.3/60.3 kB 7.6 MB/s eta 0:00:00
+#35 14.19 Downloading prometheus_client-0.26.0-py3-none-any.whl (64 kB)
+#35 14.20    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 64.5/64.5 kB 7.4 MB/s eta 0:00:00
+#35 14.20 Downloading propcache-0.5.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (235 kB)
+#35 14.24    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 235.4/235.4 kB 6.8 MB/s eta 0:00:00
+#35 14.24 Downloading pyasn1-0.6.5-py3-none-any.whl (84 kB)
+#35 14.26    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 84.8/84.8 kB 7.0 MB/s eta 0:00:00
+#35 14.26 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#35 14.27    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 7.2 MB/s eta 0:00:00
+#35 14.28 Downloading rsa-4.9.1-py3-none-any.whl (34 kB)
+#35 14.29 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#35 14.30    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.6/80.6 kB 7.3 MB/s eta 0:00:00
+#35 14.30 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#35 14.31    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 8.0 MB/s eta 0:00:00
+#35 14.32 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#35 14.32 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+#35 14.34    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 6.9 MB/s eta 0:00:00
+#35 14.35 Downloading uvloop-0.23.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.0 MB)
+#35 14.95    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.0/4.0 MB 6.6 MB/s eta 0:00:00
+#35 14.95 Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (458 kB)
+#35 15.02    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 458.4/458.4 kB 6.7 MB/s eta 0:00:00
+#35 15.03 Downloading yarl-1.25.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+#35 15.05    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 117.7/117.7 kB 7.0 MB/s eta 0:00:00
+#35 15.05 Downloading Events-0.5-py3-none-any.whl (6.8 kB)
+#35 15.05 Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+#35 15.07    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 92.9/92.9 kB 7.1 MB/s eta 0:00:00
+#35 15.08 Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+#35 15.11    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 263.4/263.4 kB 6.8 MB/s eta 0:00:00
+#35 15.13 Downloading grpcio-1.86.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (7.4 MB)
+#35 16.25    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.4/7.4 MB 6.6 MB/s eta 0:00:00
+#35 16.25 Downloading pamqp-6.0.0-py3-none-any.whl (33 kB)
+#35 16.26 Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+#35 16.31    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 343.2/343.2 kB 6.7 MB/s eta 0:00:00
+#35 16.32 Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+#35 16.32 Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+#35 16.33    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.6/62.6 kB 7.6 MB/s eta 0:00:00
+#35 16.34 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#35 16.39    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 6.7 MB/s eta 0:00:00
+#35 16.44 Building wheels for collected packages: cyber_range_core
+#35 16.45   Building editable for cyber_range_core (pyproject.toml): started
+#35 16.76   Building editable for cyber_range_core (pyproject.toml): finished with status 'done'
+#35 16.76   Created wheel for cyber_range_core: filename=cyber_range_core-0.1.0-0.editable-py3-none-any.whl size=3192 sha256=cce9a1aa62303bea27b9abe5ca331e9144e9d223bba9edbc17d639b33c70afc8
+#35 16.76   Stored in directory: /tmp/pip-ephem-wheel-cache-kg41v2y6/wheels/57/0f/98/bb57b2b57b95807699b822a35c022f139d38a02c27922f27ce
+#35 16.76 Successfully built cyber_range_core
+#35 16.88 Installing collected packages: Events, websockets, uvloop, urllib3, tzdata, typing_extensions, structlog, six, pyyaml, python-multipart, python-dotenv, pycparser, pyasn1, protobuf, propcache, prometheus-client, passlib, pamqp, multidict, idna, httptools, h11, greenlet, frozenlist, click, charset_normalizer, certifi, attrs, asyncpg, annotated-types, annotated-doc, aiohappyeyeballs, aiofiles, yarl, uvicorn, typing-inspection, sqlalchemy, rsa, requests, python-dateutil, pydantic-core, opentelemetry-api, httpcore, grpcio, ecdsa, cffi, anyio, aiosignal, watchfiles, starlette, python-jose, pydantic, opensearch-protobufs, httpx, docker, cryptography, bcrypt, aiormq, aiohttp, pydantic-settings, prometheus-fastapi-instrumentator, opensearch-py, fastapi, aio-pika, cyber_range_core
+#35 19.67 Successfully installed Events-0.5 aio-pika-10.2.3 aiofiles-25.1.0 aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiormq-7.2.6 aiosignal-1.4.0 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 asyncpg-0.32.0 attrs-26.1.0 bcrypt-3.2.2 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 click-8.5.1 cryptography-50.0.2 cyber_range_core-0.1.0 docker-7.2.0 ecdsa-0.19.2 fastapi-0.165.0 frozenlist-1.8.0 greenlet-3.5.6 grpcio-1.86.0 h11-0.16.0 httpcore-1.0.9 httptools-0.9.0 httpx-0.29.0 idna-3.20 multidict-7.2.1 opensearch-protobufs-1.2.0 opensearch-py-3.2.0 opentelemetry-api-1.45.3 pamqp-6.0.0 passlib-1.9.5 prometheus-client-0.26.0 prometheus-fastapi-instrumentator-8.1.0 propcache-0.5.4 protobuf-7.36.2 pyasn1-0.6.5 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pydantic-settings-2.16.3 python-dateutil-4.0.0 python-dotenv-1.2.4 python-jose-3.5.0 python-multipart-0.0.34 pyyaml-6.0.4 requests-2.34.2 rsa-4.9.1 six-1.17.0 sqlalchemy-2.1.9 starlette-1.10.0 structlog-26.1.0 typing-inspection-0.4.5 typing_extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 uvicorn-0.55.0 uvloop-0.23.0 watchfiles-1.3.0 websockets-17.4 yarl-1.25.1
+#35 19.67 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#35 19.73 
+#35 19.73 [notice] A new release of pip is available: 24.0 -> 26.3
+#35 19.73 [notice] To update, run: pip install --upgrade pip
+#35 DONE 21.2s
+
+#36 [monitoring 6/8] RUN pip install --no-cache-dir --upgrade "wheel>=0.46.2" setuptools     && pip install --no-cache-dir -e .
+#36 CACHED
+
+#37 [monitoring 4/8] COPY pyproject.toml ./
+#37 CACHED
+
+#38 [monitoring 5/8] COPY cyber_range_core ./cyber_range_core
+#38 CACHED
+
+#39 [scenario 4/8] COPY pyproject.toml ./
+#39 CACHED
+
+#40 [scenario 6/8] RUN pip install --no-cache-dir --upgrade "wheel>=0.46.2" setuptools     && pip install --no-cache-dir -e .
+#40 CACHED
+
+#41 [scenario 5/8] COPY cyber_range_core ./cyber_range_core
+#41 CACHED
+
+#42 [events 6/8] RUN pip install --no-cache-dir --upgrade "wheel>=0.46.2" setuptools     && pip install --no-cache-dir -e .
+#42 CACHED
+
+#43 [events 4/8] COPY pyproject.toml ./
+#43 CACHED
+
+#44 [events 5/8] COPY cyber_range_core ./cyber_range_core
+#44 CACHED
+
+#45 [orchestration 4/8] COPY pyproject.toml ./
+#45 CACHED
+
+#46 [orchestration 5/8] COPY cyber_range_core ./cyber_range_core
+#46 CACHED
+
+#47 [orchestration 6/8] RUN pip install --no-cache-dir --upgrade "wheel>=0.46.2" setuptools     && pip install --no-cache-dir -e .
+#47 CACHED
+
+#48 [learning 4/8] COPY pyproject.toml ./
+#48 CACHED
+
+#49 [learning 6/8] RUN pip install --no-cache-dir --upgrade "wheel>=0.46.2" setuptools     && pip install --no-cache-dir -e .
+#49 CACHED
+
+#50 [learning 5/8] COPY cyber_range_core ./cyber_range_core
+#50 CACHED
+
+#51 [data 6/8] RUN pip install --no-cache-dir --upgrade "wheel>=0.46.2" setuptools     && pip install --no-cache-dir -e .
+#51 CACHED
+
+#52 [data 5/8] COPY cyber_range_core ./cyber_range_core
+#52 CACHED
+
+#53 [data 4/8] COPY pyproject.toml ./
+#53 CACHED
+
+#54 [iam 4/8] COPY pyproject.toml ./
+#54 CACHED
+
+#55 [iam 5/8] COPY cyber_range_core ./cyber_range_core
+#55 CACHED
+
+#56 [iam 6/8] RUN pip install --no-cache-dir --upgrade "wheel>=0.46.2" setuptools     && pip install --no-cache-dir -e .
+#56 CACHED
+
+#57 [scenario 7/8] COPY services/scenario_service ./service
+#57 DONE 0.0s
+
+#58 [events 7/8] COPY services/events_and_notification_service ./service
+#58 DONE 0.1s
+
+#59 [monitoring 7/8] COPY services/monitoring_service ./service
+#59 DONE 0.1s
+
+#60 [iam 7/8] COPY services/iam_service ./service
+#60 DONE 0.1s
+
+#61 [portal 7/8] COPY services/consumer_portal_service ./service
+#61 DONE 0.1s
+
+#62 [orchestration 7/8] COPY services/orchestration_service ./service
+#62 DONE 0.1s
+
+#63 [learning 7/8] COPY services/learning_service ./service
+#63 DONE 0.1s
+
+#64 [orchestration 8/8] WORKDIR /app/service
+#64 DONE 0.1s
+
+#65 [data 7/8] COPY services/data_logging_service ./service
+#65 DONE 0.1s
+
+#66 [events 8/8] WORKDIR /app/service
+#66 DONE 0.1s
+
+#67 [scenario 8/8] WORKDIR /app/service
+#67 DONE 0.1s
+
+#68 [monitoring 8/8] WORKDIR /app/service
+#68 DONE 0.1s
+
+#69 [iam 8/8] WORKDIR /app/service
+#69 DONE 0.1s
+
+#70 [portal 8/8] WORKDIR /app/service
+#70 DONE 0.1s
+
+#71 [portal] exporting to image
+#71 exporting layers
+#71 ...
+
+#72 [learning 8/8] WORKDIR /app/service
+#72 DONE 0.1s
+
+#73 [data 8/8] WORKDIR /app/service
+#73 DONE 0.1s
+
+#74 [data] exporting to image
+#74 ...
+
+#75 [events] exporting to image
+#75 exporting layers 0.8s done
+#75 writing image sha256:ec5e10067868f5bf5e2631ae28b332bd2e23147f659ed79508d1d064a907dd76 0.1s done
+#75 naming to docker.io/sor/events-service done
+#75 DONE 0.9s
+
+#74 [data] exporting to image
+#74 exporting layers 0.8s done
+#74 writing image sha256:17189ab844426a872f6f4d3b11c14f7d13123a95ba352d200ef3c08a26613ea9
+#74 writing image sha256:17189ab844426a872f6f4d3b11c14f7d13123a95ba352d200ef3c08a26613ea9 0.0s done
+#74 naming to docker.io/sor/data-logging-service done
+#74 DONE 0.9s
+
+#76 [events] resolving provenance for metadata file
+#76 DONE 0.0s
+
+#77 [scenario] exporting to image
+#77 exporting layers 0.9s done
+#77 writing image sha256:0e16c517db249cba027a8709c69a259355d35d2d50e2eec516c9ad6d1f3a4df2 0.1s done
+#77 naming to docker.io/sor/scenario-service done
+#77 DONE 1.0s
+
+#78 [orchestration] exporting to image
+#78 exporting layers 0.8s done
+#78 writing image sha256:44a2f9b5c2b56c00364970fae9f610af69af701107c529cc6aeb9340aa6b683c 0.0s done
+#78 naming to docker.io/sor/orchestration-service done
+#78 DONE 0.9s
+
+#71 [portal] exporting to image
+#71 exporting layers 0.8s done
+#71 writing image sha256:f8e0a82f11b36d5521b810f403e2d593382fe5d70c9825c1dfd039101c1b7f16 0.0s done
+#71 naming to docker.io/sor/consumer-portal-service 0.0s done
+#71 DONE 0.9s
+
+#79 [iam] exporting to image
+#79 exporting layers 0.8s done
+#79 writing image sha256:94e996e201f62fca934ce2625e02b856b7c85944e9375156983a497cdca3fe4e 0.0s done
+#79 naming to docker.io/sor/iam-service 0.0s done
+#79 DONE 0.9s
+
+#80 [monitoring] exporting to image
+#80 exporting layers 0.9s done
+#80 writing image sha256:bd7c816fe6255d60bb80844cd1cb338eed4c354d9d87ac0a0618bbc7d63bf3ce done
+#80 naming to docker.io/sor/monitoring-service 0.0s done
+#80 DONE 1.0s
+
+#81 [learning] exporting to image
+#81 exporting layers 0.9s done
+#81 writing image sha256:8de8a505dee39d16e653a487df5b3802123f938bd54a40fda1a6ade5650ff1bd done
+#81 naming to docker.io/sor/learning-service 0.0s done
+#81 DONE 0.9s
+
+#82 [data] resolving provenance for metadata file
+#82 DONE 0.0s
+
+#83 [scenario] resolving provenance for metadata file
+#83 DONE 0.1s
+
+#84 [orchestration] resolving provenance for metadata file
+#84 DONE 0.1s
+
+#85 [iam] resolving provenance for metadata file
+#85 DONE 0.0s
+
+#86 [portal] resolving provenance for metadata file
+#86 DONE 0.0s
+
+#87 [monitoring] resolving provenance for metadata file
+#87 DONE 0.0s
+
+#88 [learning] resolving provenance for metadata file
+#88 DONE 0.0s
+ Image sor/iam-service Built 
+ Image sor/consumer-portal-service Built 
+ Image sor/events-service Built 
+ Image sor/orchestration-service Built 
+ Image sor/monitoring-service Built 
+ Image sor/scenario-service Built 
+ Image sor/egress-guard Built 
+ Image sor/data-logging-service Built 
+ Image sor/learning-service Built 

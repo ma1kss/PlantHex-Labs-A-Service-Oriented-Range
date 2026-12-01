@@ -1,0 +1,39 @@
+=== Service health (2026-12-01T16:44:58+01:00) ===
+────────────────────────────────────────────────────────────────
+SERVICE          HEALTH                       READY   
+iam              HTTP 200                     ok      
+scenario         HTTP 200                     ok      
+events           HTTP 200                     ok      
+monitoring       HTTP 200                     ok      
+data             HTTP 200                     ok      
+learning         HTTP 200                     ok      
+orchestration    HTTP 200                     ok      
+portal (edge)    HTTP 200                    
+────────────────────────────────────────────────────────────────
+Consul catalog (via edge):
+consul, consumer-portal-service, data-logging-service, events-service, iam-service, learning-service, monitoring-service, orchestration-service, scenario-service
+────────────────────────────────────────────────────────────────
+Container states:
+sor_consul	Up 3 minutes (healthy)
+sor_data	Up 51 seconds (healthy)
+sor_db_init	Exited (0) 52 seconds ago
+sor_docker_proxy	Up 3 minutes
+sor_egress_guard	Up 3 minutes
+sor_events	Up 50 seconds (healthy)
+sor_grafana	Up 3 minutes
+sor_iam	Up 51 seconds (healthy)
+sor_learning	Up 50 seconds (healthy)
+sor_monitoring	Up 51 seconds (healthy)
+sor_opensearch	Up 3 minutes (healthy)
+sor_orchestration	Up 51 seconds (healthy)
+sor_portainer	Up 3 minutes
+sor_portal	Up 49 seconds (healthy)
+sor_postgres	Up 3 minutes (healthy)
+sor_prometheus	Up 3 minutes (healthy)
+sor_rabbit_init	Exited (0) 51 seconds ago
+sor_rabbitmq	Up 3 minutes (healthy)
+sor_scenario	Up 50 seconds (healthy)
+────────────────────────────────────────────────────────────────
+Unhealthy / restarting containers (empty = good):
+sor_rabbit_init	Exited (0) 51 seconds ago
+sor_db_init	Exited (0) 52 seconds ago

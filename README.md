@@ -109,7 +109,7 @@ examples/                  example lab definitions and a single-container challe
 scripts/eval/              evaluation probes (00_run_all.sh runs the suite)
 scripts/pipeline.sh        build → scan → deploy → verify pipeline
 scripts/security/          secret generation and image vulnerability scan
-results/                   raw outputs of the evaluation run reported in the paper
+results/                   raw outputs of the evaluation runs reported in the paper (two hosts)
 supplementary/             supplementary material and requirement traceability matrix
 docs/                      lab exercises, evaluation guidelines
 ```
@@ -128,7 +128,9 @@ cd ../.. && ./scripts/pipeline.sh   # end-to-end deployment pipeline
 Probes create only throw-away `eval*` accounts and remove them afterwards. Sample
 sizes and options are described in `docs/evaluation-guidelines.md`. The outputs of the
 run reported in the paper are in `results/evaluation/`, the pipeline run in
-`results/pipeline/` and the image scan summary in `results/image-scan/`.
+`results/pipeline/` and the image scan summary in `results/image-scan/`. The outputs of
+the same probes on a second host, deployed from commit `6d15de5`, are in
+`results/second-host/`.
 
 The software versions of the evaluated deployment are listed in supplementary
 Tables A.8–A.9. Rebuilding the images installs the newest Python packages allowed by

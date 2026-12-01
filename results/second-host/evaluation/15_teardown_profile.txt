@@ -1,0 +1,27 @@
+=== Teardown profile, 5 runs (2026-12-01T16:48:52+01:00) ===
+────────────────────────────────────────────────────────────────
+run 1  lab-wireguard  stop   608 ms  exit=0   null
+run 1  lab-service    stop   309 ms  exit=143 ["sh","-c","sleep infinity"]
+run 1  lab-service    stop   304 ms  exit=143 ["sh","-c","mkdir -p /srv && echo 'FLAG{l4b_smoke_2026}' > /
+run 1  api-remainder    324 ms  (remove stopped containers + network, DB update)
+run 2  lab-wireguard  stop   602 ms  exit=0   null
+run 2  lab-service    stop   314 ms  exit=143 ["sh","-c","sleep infinity"]
+run 2  lab-service    stop   283 ms  exit=143 ["sh","-c","mkdir -p /srv && echo 'FLAG{l4b_smoke_2026}' > /
+run 2  api-remainder    357 ms  (remove stopped containers + network, DB update)
+run 3  lab-wireguard  stop   624 ms  exit=0   null
+run 3  lab-service    stop   272 ms  exit=143 ["sh","-c","sleep infinity"]
+run 3  lab-service    stop   309 ms  exit=143 ["sh","-c","mkdir -p /srv && echo 'FLAG{l4b_smoke_2026}' > /
+run 3  api-remainder    357 ms  (remove stopped containers + network, DB update)
+run 4  lab-wireguard  stop   652 ms  exit=0   null
+run 4  lab-service    stop   320 ms  exit=143 ["sh","-c","sleep infinity"]
+run 4  lab-service    stop   262 ms  exit=143 ["sh","-c","mkdir -p /srv && echo 'FLAG{l4b_smoke_2026}' > /
+run 4  api-remainder    380 ms  (remove stopped containers + network, DB update)
+run 5  lab-wireguard  stop   680 ms  exit=0   null
+run 5  lab-service    stop   331 ms  exit=143 ["sh","-c","sleep infinity"]
+run 5  lab-service    stop   292 ms  exit=143 ["sh","-c","mkdir -p /srv && echo 'FLAG{l4b_smoke_2026}' > /
+run 5  api-remainder    350 ms  (remove stopped containers + network, DB update)
+────────────────────────────────────────────────────────────────
+mean stop time per container kind (exit 137 = SIGKILL after grace period, i.e. SIGTERM ignored):
+  lab-wireguard  n= 5  mean=   633 ±   33 ms  exit codes {'0': 5}
+  lab-service    n=10  mean=   300 ±   22 ms  exit codes {'143': 10}
+  api-remainder  n= 5  mean=   354 ±   20 ms  exit codes {'0': 5}

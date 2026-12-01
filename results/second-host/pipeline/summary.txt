@@ -1,0 +1,8 @@
+1 static ok 0
+2 secrets ok 0
+3 build ok 31
+4 scan ok 50
+5 deploy ok 6
+6 ready ok 18
+7 verify ok 31
+pipeline passed in 136 s

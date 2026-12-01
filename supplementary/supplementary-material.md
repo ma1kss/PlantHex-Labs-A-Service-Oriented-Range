@@ -2,10 +2,10 @@
 
 **Building a Service-Oriented Cyber Range: From Requirements to a Traceable Containerised Prototype**
 
-This document accompanies the manuscript and the open-source release of PlantHexLab, the
+This document accompanies the manuscript and the open-source release of PlantHex-Labs, the
 prototype described in the paper. References to tables and sections "of the paper" point to
 the manuscript. Probe numbers refer to the scripts in [`scripts/eval/`](../scripts/eval/), and
-the raw outputs of the reported run are in [`results/`](../results/). The traceability matrix
+the raw outputs of the reported runs on both hosts are in [`results/`](../results/). The traceability matrix
 of Tables A.1–A.2 is also available as [`requirements-traceability.csv`](requirements-traceability.csv).
 
 **Contents:** A.1 Requirement baseline, allocation and satisfaction · A.2 Deployed components ·
@@ -222,11 +222,12 @@ Table A.7 lists the probes of the evaluation. Each probe is a script that runs a
 
 ## A.6 Software versions
 
-**Table A.8.** Software versions of the evaluated deployment.
+**Table A.8.** Software versions of the evaluated deployment (first host unless stated).
 
 | **Layer** | **Versions** |
 |---|---|
-| Host | Windows 11 Pro; WSL2 kernel 6.18.33.2; Ubuntu 24.04.4 LTS; Docker Engine 29.1.3; Docker Compose 5.1.2 |
+| First host | Windows 11 Pro; WSL2 kernel 6.18.33.2; Ubuntu 24.04.4 LTS; Docker Engine 29.1.3; Docker Compose 5.1.2 |
+| Second host | Windows 11 Home; WSL2 kernel 6.6.87.2; Ubuntu 24.04.5 LTS; Docker Engine 29.9.2; Docker Compose 5.6.1; third-party images identical (same digests), service images rebuilt with the Python packages listed below Table A.9 |
 | Service runtime | Python 3.11.15 on Debian 13; FastAPI 0.162.5; Pydantic 2.14.3; Uvicorn 0.54.0; SQLAlchemy 2.1.8; asyncpg 0.32.0; aio-pika 10.2.3; httpx 0.28.1; python-jose 3.5.0; cryptography 50.0.2; passlib 1.7.4 / bcrypt 3.2.2; structlog 26.1.0; prometheus-fastapi-instrumentator 8.1.0; opensearch-py 3.2.0; docker SDK 7.2.0; PyYAML 6.0.3 (complete list in Table A.9) |
 | Infrastructure | Consul 1.19.2; RabbitMQ 3.13.7; PostgreSQL 16.13; OpenSearch 2.17.1; Prometheus 2.54.1; Grafana 11.2.0; Portainer CE 2.39.1; docker-socket-proxy 0.5.0 (HAProxy 3.4.2); iptables 1.8.10 (nf_tables) |
 | Exercise access | WireGuard (kernel module) with wireguard-tools 1.0.20210914 on Alpine 3.19 |
@@ -301,6 +302,8 @@ Table A.7 lists the probes of the evaluation. Each probe is a script that runs a
 | watchfiles | 1.3.0 |
 | websockets | 17.4 |
 | yarl | 1.25.1 |
+
+On the second host the packages were resolved at build time. According to its build log, the following differ from Table A.9: aiormq 7.2.6, annotated-doc 0.0.7, certifi 2026.11.20, charset-normalizer 3.5.3, fastapi 0.165.0, grpcio 1.86.0, httpx 0.29.0, opentelemetry-api 1.45.3, pamqp 6.0.0, passlib 1.9.5, pydantic 2.14.4, pydantic_core 2.50.5, python-multipart 0.0.34, PyYAML 6.0.4, SQLAlchemy 2.1.9, uvicorn 0.55.0.
 
 ## References
 

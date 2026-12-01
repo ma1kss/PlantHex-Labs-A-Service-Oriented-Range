@@ -1,0 +1,21 @@
+=== TLS / edge security (2026-12-01T16:47:32+01:00) ===
+── certificate ──
+subject=CN = localhost
+issuer=CN = localhost
+notBefore=Dec  1 15:36:27 2026 GMT
+notAfter=Mar  5 15:36:27 2029 GMT
+sha256 Fingerprint=A4:9B:B0:76:44:00:6D:01:0B:CD:C9:85:5D:21:51:5B:A4:3C:98:AD:50:E6:A1:06:47:45:B0:52:F1:BC:15:D4
+
+── negotiated protocol/cipher ──
+
+── handshake overhead (10 samples) ──
+n=10  min=1.8ms  p50=1.9ms  p95=2.4ms  p99=2.6ms  max=2.6ms  mean=2.0ms
+
+── edge auth enforcement (expect 401s) ──
+  /iam/users                   no-token → HTTP 401
+  /learning/participants       no-token → HTTP 401
+  /scenario/sessions           no-token → HTTP 401
+  /events/announcements        no-token → HTTP 401
+
+── plaintext HTTP on the TLS port is rejected (expect failure) ──
+  ok — plaintext refused

@@ -1,0 +1,15 @@
+2026-12-01T16:36:25+01:00
+OS: Ubuntu 24.04.5 LTS
+Kernel: 6.6.87.2-microsoft-standard-WSL2
+Virtualisation: wsl
+Architecture:                         x86_64
+CPU(s):                               32
+Model name:                           AMD Ryzen 9 9955HX 16-Core Processor
+Mem:            15Gi       1.2Gi        12Gi       3.6Mi       1.7Gi        14Gi
+Docker host: Ubuntu 24.04.5 LTS
+Docker Engine 29.9.2
+Docker Compose version v5.6.1
+Commit: 6d15de5e0645d248f3b61906e8466f72211cb668
+Microsoft Windows 11 Home
+AMD Ryzen 9 9955HX 16-Core Processor           
+32
